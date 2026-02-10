@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Time Tracker</h1>
+            <p id="current-date"></p>
+        </header>
+
+        <!-- Timer Section -->
+        <section class="timer-section">
+            <div class="timer-display">
+                <div class="timer-label">Active Task</div>
+                <div id="timer-task" class="timer-task">(none)</div>
+                <div id="timer-project" class="timer-project"></div>
+                <div class="timer-clock">
+                    <span id="timer-hours">00</span>:<span id="timer-minutes">00</span>:<span
+                        id="timer-seconds">00</span>
+                </div>
+                <div id="timer-start-time" class="timer-start-time"></div>
+            </div>
+
+            <!-- Task Selection -->
+            <div class="task-selection">
+                <label for="project-select">Project:</label>
+                <select id="project-select">
+                    <option value="">-- Select or Create Project --</option>
+                </select>
+
+                <label for="task-select">Task:</label>
+                <select id="task-select">
+                    <option value="">-- Select or Create Task --</option>
+                </select>
+
+                <button id="btn-start" class="btn btn-primary">Start</button>
+            </div>
+
+            <!-- Control Buttons -->
+            <div class="control-buttons">
+                <button id="btn-pause" class="btn btn-secondary" disabled>Pause</button>
+                <button id="btn-resume" class="btn btn-secondary" disabled style="display:none;">Resume</button>
+                <button id="btn-end" class="btn btn-danger" disabled>End</button>
+            </div>
+        </section>
+
+        <!-- Management Section -->
+        <section class="management-section">
+            <h2>Projects & Tasks</h2>
+
+            <div class="management-grid">
+                <!-- Add Project -->
+                <div class="management-block">
+                    <h3>Add Project</h3>
+                    <input type="text" id="new-project-name" placeholder="Project name (max 50 chars)" maxlength="50">
+                    <button id="btn-add-project" class="btn btn-primary">Add Project</button>
+                </div>
+
+                <!-- Add Task -->
+                <div class="management-block">
+                    <h3>Add Task</h3>
+                    <label for="new-task-project">Project:</label>
+                    <select id="new-task-project">
+                        <option value="">-- Unassigned --</option>
+                    </select>
+                    <input type="text" id="new-task-name" placeholder="Task name (max 50 chars)" maxlength="50">
+                    <button id="btn-add-task" class="btn btn-primary">Add Task</button>
+                </div>
+            </div>
+
+            <!-- Projects & Tasks List -->
+            <div class="projects-list">
+                <h3>Projects & Tasks</h3>
+                <div id="projects-container"></div>
+            </div>
+        </section>
+
+        <!-- Summary Section -->
+        <section class="summary-section">
+            <h2>Today's Summary</h2>
+
+            <!-- By Task -->
+            <div class="summary-block">
+                <h3>By Task</h3>
+                <table id="summary-by-task" class="summary-table">
+                    <thead>
+                        <tr>
+                            <th>Task</th>
+                            <th>Total Time</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <!-- By Project -->
+            <div class="summary-block">
+                <h3>By Project</h3>
+                <table id="summary-by-project" class="summary-table">
+                    <thead>
+                        <tr>
+                            <th>Project</th>
+                            <th>Total Time</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <!-- By Task Per Project -->
+            <div class="summary-block">
+                <h3>By Task per Project</h3>
+                <table id="summary-by-task-per-project" class="summary-table">
+                    <thead>
+                        <tr>
+                            <th>Project</th>
+                            <th>Task</th>
+                            <th>Total Time</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Today's Log -->
+        <section class="log-section">
+            <h2>Today's Log</h2>
+            <table id="log-table" class="log-table">
+                <thead>
+                    <tr>
+                        <th>Task</th>
+                        <th>Project</th>
+                        <th>Start</th>
+                        <th>End</th>
+                        <th>Duration</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
